@@ -71,7 +71,7 @@ npm run deploy           # build + D1 migrations + wrangler deploy (needs the se
 ## Presets hub (details in `docs/PRESETS.md`)
 
 - **Accounts:** browse and download need no account. Sharing uses an **email magic link**. The token travels in the URL fragment to `/presets/signin.html` and is redeemed by a POST, so mail scanners can't spend it. Sessions use `HttpOnly; Secure; SameSite=Lax` cookies, and tokens and session ids are stored only as SHA-256 hashes.
-- **Uploads:** validated and **re-serialised** by `worker/preset.js` using the app's `presetToJson` and effects catalog. Uploaders must confirm the **CC0** dedication. The downloaded file is exactly what the app's **Import JSON…** reads, so keep that format.
+- **Uploads:** validated and **re-serialised** by `worker/preset.js` using the app's `presetToJson` and effects catalog, and must also pass the app's `validatePreset()` (the check behind **Import JSON…**), so every hub preset can be imported. Don't loosen that with hub-only rules. Uploaders must confirm the **CC0** dedication. The downloaded file is exactly what the app's **Import JSON…** reads, so keep that format.
 - **Privacy:** public endpoints return display names, never emails. Keep it that way, and keep the landing page's privacy FAQ accurate.
 - **Security:**
   - Writes must be same-origin `application/json` (the CSRF defence), so don't add CORS to write endpoints. Downloads allow `*`, so the apps can fetch presets.

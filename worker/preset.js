@@ -2,7 +2,7 @@
 // Accepts one preset as exported by KindlingControl's Presets tab (Ignitron-compatible JSON).
 // Nothing from the upload is stored verbatim: every field is checked and re-serialised.
 
-import { presetToJson } from '../vendor/app/spark/messages.js';
+import { presetToJson, validatePreset } from '../vendor/app/spark/messages.js';
 import { findEffect, slotOf } from '../vendor/app/spark/effects.js';
 import { HttpError, cleanText } from './util.js';
 
@@ -29,6 +29,14 @@ export function normalisePreset(input) {
     if (!params.every((v) => Number.isFinite(v) && Math.abs(v) <= 100)) throw bad(`Block ${i + 1} has an out-of-range parameter.`);
     return { name: id, isOn: fx.IsOn === true, params };
   });
+
+  // The app's own import check (validatePreset, shared via vendor/app/): the hub must never accept
+  // a preset the app's Import JSON… would refuse, such as parameters above 1 or long effect names.
+  try {
+    validatePreset({ name, pedals });
+  } catch (err) {
+    throw bad(`KindlingControl can't load this preset: ${err.message}.`);
+  }
 
   const bpm = Number(input.BPM);
   const preset = presetToJson({
