@@ -1,7 +1,7 @@
 {
   "repo": "https://github.com/bluedog-consulting/kindling-control-spark-amps",
   "ref": "local checkout",
-  "commit": "9a1c6d792d83a9d020b298c2d641afd6dec35e2e",
+  "commit": "846ce890931cab70276a1ec0cc1f070f5d90804a",
   "files": {
     "spark/messages.js": "6fa733ebf704711de7bc888746da1696a78b57a64c64c7da82c87d032a6e96ea",
     "spark/codec.js": "15c5aac36581738dc96c84cb43cce1d50aeaeacddab13446cbc0a0e424da68f5",
