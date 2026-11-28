@@ -447,6 +447,15 @@ test('normalisePreset rejects junk effect names and parameters', () => {
   const badParam = structuredClone(p);
   badParam.Pedals[1].Parameters = [1e9];
   assert.throws(() => normalisePreset(badParam), /out-of-range/);
+  const aboveOne = structuredClone(p);
+  aboveOne.Pedals[1].Parameters = [5];
+  assert.throws(() => normalisePreset(aboveOne), /can't load this preset: effect 2 has a parameter outside 0 to 1/);
+  const tooMany = structuredClone(p);
+  tooMany.Pedals[0].Parameters = Array(16).fill(0.5);
+  assert.throws(() => normalisePreset(tooMany), /too many parameters/);
+  const longName = structuredClone(p);
+  longName.Pedals[0].Name = 'A'.repeat(40);
+  assert.throws(() => normalisePreset(longName), /longer than 31 bytes/);
   const noUuid = { ...p, UUID: 'nope' };
   assert.match(normalisePreset(noUuid).preset.UUID, /^[0-9A-F-]{36}$/);
 });
