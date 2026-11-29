@@ -1,13 +1,13 @@
 {
   "repo": "https://github.com/bluedog-consulting/kindling-control-spark-amps",
-  "ref": "local checkout",
-  "commit": "846ce890931cab70276a1ec0cc1f070f5d90804a",
+  "ref": "claude/project-thread-dnii2q",
+  "commit": "64cd460809d7048183d9118221afb6b4eaf64bd9",
   "files": {
     "spark/messages.js": "6fa733ebf704711de7bc888746da1696a78b57a64c64c7da82c87d032a6e96ea",
     "spark/codec.js": "15c5aac36581738dc96c84cb43cce1d50aeaeacddab13446cbc0a0e424da68f5",
     "spark/constants.js": "d4be5abfaf2ebd303c84b822c233e4820a564ce6340fe63eb5615c3aea20521d",
     "spark/effects.js": "3a052b884f919470799969b4721963dfb8b99db55f9d9bce83714187ed1a9b72",
-    "guide/index.html": "34a8a69339fa01a8dc4578c3b7ea14c3899a04a36c7e1f6b5573ddd2046c63a4",
+    "guide/index.html": "b83e53631aef82940e72f83a9334d918ab37572ca87cf165ad69651f9708fe81",
     "guide/guide.css": "733726aee17f6c5283678c528a09112e6100d6fcdac86e62600abde8835b4559",
     "icon.svg": "f7bb62e544f821e07237b78d4da97dde10d1ff54e9fa93083a3412e39a34cd5b",
     "icons/apple-touch-icon.png": "b3b7b1b0ecf636bbaf6cdc3fba2a142e416db619573118997fffa1474103cd35"
